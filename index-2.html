@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>나만의 쿠지 뽑기판</title>
+<style>
+/*
+  Three things this page could be:
+  1. 문방구 앞 종이 뽑기판: 두꺼운 크라프트 마분지 위에 풀로 붙인 빨강·노랑 종이 딱지들
+  2. 편의점 카운터의 이치방쿠지 박스: 진한 네이비·골드 아크릴 박스 옆 코르크 보드에 걸린 번호표
+  3. 축제·상점 카운터의 뜯는 제비뽑기 판: 따뜻한 아이보리 종이 트레이 위에 정갈하게 놓인 주홍·금박 제비 봉투
+
+  Chosen: #3 — 따뜻한 아이보리 종이 트레이(#F6F1E7) 위에 주홍(#D94A38)과 금박(#C8922A), 먹색(#221F1C)으로 인쇄된 뜯는 제비뽑기 티켓들.
+  어두운 모드에서도 똑같이 따뜻한 짙은 숯색 트레이(#1B1815) 위에 티켓이 올라간다.
+*/
+
+:root {
+  --bg: #F6F1E7;
+  --surface: #FFFDF8;
+  --surface-muted: #EDE6D8;
+  --ink: #221F1C;
+  --ink-muted: #6B6257;
+  --border: #DDD3C2;
+  --accent: #D94A38;
+  --accent-dark: #B63828;
+  --gold: #C8922A;
+  --gold-soft: #FDF3DC;
+  --ok: #2D7A4D;
+  --ok-soft: #E6F4EC;
+  --shadow: 0 2px 8px rgba(34, 31, 28, 0.07);
+  --shadow-lg: 0 14px 36px rgba(34, 31, 28, 0.22);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1B1815;
+    --surface: #26221E;
+    --surface-muted: #322D27;
+    --ink: #F5EFE6;
+    --ink-muted: #A99E90;
+    --border: #3E372F;
+    --accent: #E85D4A;
+    --accent-dark: #C94635;
+    --gold: #E0A944;
+    --gold-soft: #362C1A;
+    --ok: #4DB87A;
+    --ok-soft: #1B3325;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.app {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0 14px;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+.brand-sub {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  min-height: 44px;
+  transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-muted);
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+
+/* Prize status strip */
+.status-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.status-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.status-head-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.prize-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.prize-pill.empty {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+.prize-pill-rank {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.prize-pill-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Kuji Board Grid */
+.board-grid {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.ticket {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  min-height: 82px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  text-align: center;
+}
+
+.ticket::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(217, 74, 56, 0.35);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.ticket-unopened:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.ticket-no {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.ticket-emblem {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ticket-label {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 0.84rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+/* Opened ticket on board */
+.ticket-opened {
+  background: var(--surface-muted);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.ticket-opened::before {
+  border-color: rgba(107, 98, 87, 0.22);
+}
+
+.ticket-opened-rank {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.ticket-opened.top-rank .ticket-opened-rank {
+  color: var(--accent);
+}
+
+.ticket-opened-name {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+/* Setup View */
+.setup-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.input, .textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.input:focus, .textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.grid-size-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.grid-size-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grid-size-box .input {
+  width: 72px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.total-badge {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+/* Prize editor list */
+.prize-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prize-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prize-row-top {
+  display: grid;
+  grid-template-columns: 84px 1fr 78px 44px;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .prize-row-top {
+    grid-template-columns: 74px 1fr 70px 44px;
+    gap: 6px;
+  }
+}
+
+.prize-row-top .input {
+  background: var(--surface);
+  padding: 8px 10px;
+}
+
+.prize-qty {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.btn-remove {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.btn-remove:hover {
+  background: var(--surface-muted);
+  color: var(--accent);
+}
+
+.prize-row-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.photo-upload-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.photo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.photo-thumb-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.photo-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-clear {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  border-radius: 50%;
+  background: rgba(34, 31, 28, 0.78);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prize-desc-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+}
+
+.setup-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding: 12px 0 calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.match-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.match-ok { color: var(--ok); }
+.match-err { color: var(--accent); }
+
+.setup-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.setup-actions .btn {
+  flex: 1;
+}
+
+/* Modal / Tear Overlay */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 17, 14, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  position: relative;
+}
+
+/* Interactive Tear Ticket inside Modal */
+.tear-stage {
+  position: relative;
+  width: 100%;
+  min-height: 310px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  user-select: none;
+  touch-action: none;
+}
+
+.reveal-layer {
+  padding: 22px 16px;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.reveal-rank {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.5rem;
+}
+
+.reveal-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.reveal-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.reveal-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.cover-layer {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  cursor: grab;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.cover-layer::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed var(--accent);
+  border-radius: 10px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.cover-layer.peeling {
+  transition: none;
+}
+
+.cover-layer.ripped {
+  transform: translate(115%, -18%) rotate(14deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover-no {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.cover-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cover-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.cover-hint {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  background: var(--bg);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.modal-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+.hidden {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- PLAY BOARD VIEW -->
+  <section id="boardView">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title" id="boardTitle">나만의 쿠지 뽑기판</h1>
+        <p class="brand-sub" id="boardProgress">남은 티켓 20 / 20장</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-icon" id="openSetupBtn" aria-label="관리자 설정" title="관리자 설정">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-head">
+        <span class="status-head-label">남은 경품 현황</span>
+      </div>
+      <div class="status-pills" id="prizePills"></div>
+    </div>
+
+    <div class="board-grid" id="boardGrid"></div>
+  </section>
+
+  <!-- ADMIN SETUP VIEW -->
+  <section id="setupView" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title">쿠지판 설정</h1>
+        <p class="brand-sub">제목과 판 크기, 경품을 원하는 대로 꾸며 보세요</p>
+      </div>
+    </header>
+
+    <div class="setup-card">
+      <label class="field-label" for="setupTitleInput">쿠지 제목</label>
+      <input class="input" id="setupTitleInput" type="text" placeholder="예: 여름이네 쿠지">
+    </div>
+
+    <div class="setup-card">
+      <h2 class="section-title">판 크기</h2>
+      <div class="grid-size-row">
+        <div class="grid-size-box">
+          <span>가로</span>
+          <input class="input" id="setupColsInput" type="number" min="1" max="10" inputmode="numeric">
+        </div>
+        <span>×</span>
+        <div class="grid-size-box">
+          <span>세로</span>
+          <input class="input" id="setupRowsInput" type="number" min="1" max="20" inputmode="numeric">
+        </div>
+        <span class="total-badge" id="totalTicketsBadge">총 20장</span>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <h2 class="section-title">경품 설정</h2>
+      <div class="prize-list" id="prizeList"></div>
+      <button class="btn" id="addPrizeBtn" style="width:100%; margin-top:12px;">+ 경품 추가</button>
+    </div>
+
+    <div class="setup-footer">
+      <div class="match-status" id="matchStatus"></div>
+      <div class="setup-actions">
+        <button class="btn" id="backToBoardBtn">현재 판 보기</button>
+        <button class="btn btn-primary" id="startBoardBtn">새 판 시작</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TICKET DRAW / REVEAL MODAL -->
+<div class="modal-backdrop hidden" id="ticketModal">
+  <div class="modal-card">
+    <div class="tear-stage" id="tearStage">
+      <div class="reveal-layer" id="revealLayer">
+        <div class="reveal-rank" id="revealRank">A상</div>
+        <img class="reveal-img hidden" id="revealImg" alt="경품 사진">
+        <h3 class="reveal-name" id="revealName">상품명</h3>
+        <p class="reveal-desc hidden" id="revealDesc"></p>
+      </div>
+      <div class="cover-layer" id="coverLayer">
+        <span class="cover-no" id="coverNo">No. 001</span>
+        <div class="cover-center">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--accent)">
+            <rect x="8" y="14" width="48" height="36" rx="6"></rect>
+            <path d="M22 14v36M34 26l4 4 8-8"></path>
+          </svg>
+          <div class="cover-title">LUCKY KUJI</div>
+        </div>
+        <span class="cover-hint">옆으로 밀거나 탭해서 뜯기</span>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="tearBtn">종이 뜯기</button>
+      <button class="btn" id="closeModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-backdrop hidden" id="confirmModal">
+  <div class="modal-card" style="max-width:340px;">
+    <h3 style="margin:0 0 8px; font-size:1.1rem;" id="confirmTitle">새 판을 시작할까요?</h3>
+    <p style="margin:0 0 18px; font-size:0.92rem; color:var(--ink-muted);" id="confirmDesc">지금까지 뽑은 기록은 지워지고, 경품이 새로 섞입니다.</p>
+    <div class="modal-actions">
+      <button class="btn" id="confirmCancelBtn">취소</button>
+      <button class="btn btn-primary" id="confirmOkBtn">새 판 시작</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DEFAULT_PRIZES = [
+    { id: 'p1', rank: 'A상', name: '스페셜 피규어', qty: 1, desc: '', img: '' },
+    { id: 'p2', rank: 'B상', name: '빅 사이즈 쿠션', qty: 1, desc: '', img: '' },
+    { id: 'p3', rank: 'C상', name: '아크릴 스탠드', qty: 2, desc: '', img: '' },
+    { id: 'p4', rank: 'D상', name: '머그컵', qty: 3, desc: '', img: '' },
+    { id: 'p5', rank: 'E상', name: '스티커 세트', qty: 5, desc: '', img: '' },
+    { id: 'p6', rank: 'F상', name: '미니 키링', qty: 8, desc: '', img: '' }
+  ];
+
+  const KEYS = {
+    title: 'kuji_title',
+    cols: 'kuji_cols',
+    rows: 'kuji_rows',
+    prizes: 'kuji_prizes',
+    deck: 'kuji_deck',
+    mode: 'kuji_mode',
+    drawnPrefix: 'kuji_drawn_'
+  };
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildDeck(prizes) {
+    const deck = [];
+    prizes.forEach((p, idx) => {
+      const count = Math.max(0, parseInt(p.qty, 10) || 0);
+      for (let i = 0; i < count; i++) deck.push(idx);
+    });
+    return shuffle(deck);
+  }
+
+  // Load saved state or initialize in-memory defaults without writing to localStorage on load
+  let title = localStorage.getItem(KEYS.title) || '나만의 쿠지 뽑기판';
+  let cols = parseInt(localStorage.getItem(KEYS.cols), 10) || 5;
+  let rows = parseInt(localStorage.getItem(KEYS.rows), 10) || 4;
+  let prizes = loadJSON(KEYS.prizes, DEFAULT_PRIZES.map(p => ({ ...p })));
+  let deck = loadJSON(KEYS.deck, null);
+  if (!Array.isArray(deck) || deck.length === 0) {
+    deck = buildDeck(prizes);
+  }
+  let mode = localStorage.getItem(KEYS.mode) || 'board';
+
+  // Draft state for setup form
+  let draftTitle = title;
+  let draftCols = cols;
+  let draftRows = rows;
+  let draftPrizes = prizes.map(p => ({ ...p }));
+
+  // Elements
+  const boardView = document.getElementById('boardView');
+  const setupView = document.getElementById('setupView');
+  const boardTitleEl = document.getElementById('boardTitle');
+  const boardProgressEl = document.getElementById('boardProgress');
+  const prizePillsEl = document.getElementById('prizePills');
+  const boardGridEl = document.getElementById('boardGrid');
+
+  const setupTitleInput = document.getElementById('setupTitleInput');
+  const setupColsInput = document.getElementById('setupColsInput');
+  const setupRowsInput = document.getElementById('setupRowsInput');
+  const totalTicketsBadge = document.getElementById('totalTicketsBadge');
+  const prizeListEl = document.getElementById('prizeList');
+  const matchStatusEl = document.getElementById('matchStatus');
+  const startBoardBtn = document.getElementById('startBoardBtn');
+
+  const ticketModal = document.getElementById('ticketModal');
+  const coverLayer = document.getElementById('coverLayer');
+  const coverNo = document.getElementById('coverNo');
+  const revealRank = document.getElementById('revealRank');
+  const revealImg = document.getElementById('revealImg');
+  const revealName = document.getElementById('revealName');
+  const revealDesc = document.getElementById('revealDesc');
+  const tearBtn = document.getElementById('tearBtn');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  const confirmModal = document.getElementById('confirmModal');
+  const confirmOkBtn = document.getElementById('confirmOkBtn');
+  const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+
+  let activeTicketIdx = null;
+  let dragStartX = null;
+  let dragCurrentX = 0;
+
+  function isDrawn(idx) {
+    return localStorage.getItem(KEYS.drawnPrefix + idx) === '1';
+  }
+
+  function playTearSound() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.19);
+    } catch {}
+  }
+
+  function renderView() {
+    document.title = title || '나만의 쿠지 뽑기판';
+    if (mode === 'setup') {
+      boardView.classList.add('hidden');
+      setupView.classList.remove('hidden');
+      renderSetup();
+    } else {
+      setupView.classList.add('hidden');
+      boardView.classList.remove('hidden');
+      renderBoard();
+    }
+  }
+
+  function renderBoard() {
+    boardTitleEl.textContent = title || '나만의 쿠지 뽑기판';
+    const total = deck.length;
+    let remaining = 0;
+    const remainingByPrize = prizes.map(() => 0);
+
+    for (let i = 0; i < total; i++) {
+      if (!isDrawn(i)) {
+        remaining++;
+        const pIdx = deck[i];
+        if (remainingByPrize[pIdx] !== undefined) remainingByPrize[pIdx]++;
+      }
+    }
+
+    boardProgressEl.textContent = `남은 티켓 ${remaining} / ${total}장`;
+
+    // Render prize pills
+    prizePillsEl.innerHTML = '';
+    prizes.forEach((p, idx) => {
+      const left = remainingByPrize[idx] || 0;
+      const totalQty = parseInt(p.qty, 10) || 0;
+      const pill = document.createElement('span');
+      pill.className = 'prize-pill' + (left === 0 ? ' empty' : '');
+      pill.innerHTML = `<span class="prize-pill-rank">${escapeHtml(p.rank)}</span><span>${escapeHtml(p.name || '미지정')}</span><span class="prize-pill-count">${left}/${totalQty}</span>`;
+      prizePillsEl.appendChild(pill);
+    });
+
+    // Render ticket grid
+    const displayCols = Math.max(1, Math.min(cols, 10));
+    boardGridEl.style.gridTemplateColumns = `repeat(${displayCols}, minmax(0, 1fr))`;
+    boardGridEl.innerHTML = '';
+
+    for (let i = 0; i < total; i++) {
+      const btn = document.createElement('button');
+      const numStr = String(i + 1).padStart(3, '0');
+      const drawn = isDrawn(i);
+      const prize = prizes[deck[i]] || { rank: '?', name: '경품' };
+
+      if (!drawn) {
+        btn.className = 'ticket ticket-unopened';
+        btn.setAttribute('aria-label', `${i + 1}번 티켓 뜯기`);
+        btn.innerHTML = `
+          <span class="ticket-no">No.${numStr}</span>
+          <svg class="ticket-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l2.4 5.2L20 9.6l-5.6 2.4L12 17.2l-2.4-5.2L4 9.6l5.6-2.4L12 2z"></path>
+          </svg>
+          <span class="ticket-label">KUJI</span>
+        `;
+      } else {
+        const isTop = deck[i] <= 1;
+        btn.className = 'ticket ticket-opened' + (isTop ? ' top-rank' : '');
+        btn.setAttribute('aria-label', `${i + 1}번 티켓 결과 보기`);
+        btn.innerHTML = `
+          <span class="ticket-no">No.${numStr}</span>
+          <span class="ticket-opened-rank">${escapeHtml(prize.rank)}</span>
+          <span class="ticket-opened-name">${escapeHtml(prize.name || '')}</span>
+        `;
+      }
+
+      btn.addEventListener('click', () => openTicketModal(i));
+      boardGridEl.appendChild(btn);
+    }
+  }
+
+  function openTicketModal(idx) {
+    activeTicketIdx = idx;
+    const prize = prizes[deck[idx]] || { rank: '?', name: '경품', desc: '', img: '' };
+    const numStr = String(idx + 1).padStart(3, '0');
+    const alreadyDrawn = isDrawn(idx);
+
+    coverNo.textContent = `No. ${numStr}`;
+    revealRank.textContent = prize.rank;
+    revealName.textContent = prize.name || '경품';
+
+    if (prize.img) {
+      revealImg.src = prize.img;
+      revealImg.classList.remove('hidden');
+    } else {
+      revealImg.removeAttribute('src');
+      revealImg.classList.add('hidden');
+    }
+
+    if (prize.desc) {
+      revealDesc.textContent = prize.desc;
+      revealDesc.classList.remove('hidden');
+    } else {
+      revealDesc.textContent = '';
+      revealDesc.classList.add('hidden');
+    }
+
+    coverLayer.style.transform = '';
+    if (alreadyDrawn) {
+      coverLayer.classList.add('ripped');
+      tearBtn.classList.add('hidden');
+    } else {
+      coverLayer.classList.remove('ripped');
+      tearBtn.classList.remove('hidden');
+    }
+
+    ticketModal.classList.remove('hidden');
+  }
+
+  function completeTear() {
+    if (activeTicketIdx === null) return;
+    coverLayer.classList.remove('peeling');
+    coverLayer.style.transform = '';
+    coverLayer.classList.add('ripped');
+    tearBtn.classList.add('hidden');
+    if (!isDrawn(activeTicketIdx)) {
+      localStorage.setItem(KEYS.drawnPrefix + activeTicketIdx, '1');
+      // Ensure board config is persisted once user starts drawing
+      if (!localStorage.getItem(KEYS.deck)) {
+        localStorage.setItem(KEYS.title, title);
+        localStorage.setItem(KEYS.cols, String(cols));
+        localStorage.setItem(KEYS.rows, String(rows));
+        localStorage.setItem(KEYS.prizes, JSON.stringify(prizes));
+        localStorage.setItem(KEYS.deck, JSON.stringify(deck));
+      }
+      playTearSound();
+      renderBoard();
+    }
+  }
+
+  // Swipe / drag to tear
+  coverLayer.addEventListener('pointerdown', (e) => {
+    if (coverLayer.classList.contains('ripped')) return;
+    dragStartX = e.clientX;
+    dragCurrentX = 0;
+    coverLayer.classList.add('peeling');
+    coverLayer.setPointerCapture(e.pointerId);
+  });
+
+  coverLayer.addEventListener('pointermove', (e) => {
+    if (dragStartX === null) return;
+    dragCurrentX = e.clientX - dragStartX;
+    const rot = dragCurrentX * 0.05;
+    coverLayer.style.transform = `translateX(${dragCurrentX}px) rotate(${rot}deg)`;
+  });
+
+  coverLayer.addEventListener('pointerup', () => {
+    if (dragStartX === null) return;
+    coverLayer.classList.remove('peeling');
+    if (Math.abs(dragCurrentX) > 65) {
+      completeTear();
+    } else {
+      coverLayer.style.transform = '';
+    }
+    dragStartX = null;
+  });
+
+  tearBtn.addEventListener('click', completeTear);
+  closeModalBtn.addEventListener('click', () => {
+    ticketModal.classList.add('hidden');
+    activeTicketIdx = null;
+  });
+  ticketModal.addEventListener('click', (e) => {
+    if (e.target === ticketModal) {
+      ticketModal.classList.add('hidden');
+      activeTicketIdx = null;
+    }
+  });
+
+  // Setup View
+  function renderSetup() {
+    setupTitleInput.value = draftTitle;
+    setupColsInput.value = draftCols;
+    setupRowsInput.value = draftRows;
+    updateSetupSummary();
+    renderPrizeEditors();
+  }
+
+  function updateSetupSummary() {
+    const target = Math.max(1, draftCols) * Math.max(1, draftRows);
+    const sum = draftPrizes.reduce((acc, p) => acc + Math.max(0, parseInt(p.qty, 10) || 0), 0);
+    totalTicketsBadge.textContent = `총 ${target}장`;
+
+    if (sum === target && draftPrizes.length > 0) {
+      matchStatusEl.innerHTML = `<span class="match-ok">경품 ${sum} / ${target}개 · 수량 일치 ✓</span>`;
+      startBoardBtn.disabled = false;
+    } else {
+      const diff = target - sum;
+      const hint = diff > 0 ? `${diff}개 부족` : `${Math.abs(diff)}개 초과`;
+      matchStatusEl.innerHTML = `<span class="match-err">경품 ${sum} / ${target}개 · ${hint}</span>`;
+      startBoardBtn.disabled = true;
+    }
+  }
+
+  function renderPrizeEditors() {
+    prizeListEl.innerHTML = '';
+    draftPrizes.forEach((p, idx) => {
+      const item = document.createElement('div');
+      item.className = 'prize-item';
+      item.innerHTML = `
+        <div class="prize-row-top">
+          <input class="input rank-input" type="text" placeholder="A상" value="${escapeAttr(p.rank)}">
+          <input class="input name-input" type="text" placeholder="상품명을 입력하세요" value="${escapeAttr(p.name)}">
+          <input class="input prize-qty qty-input" type="number" min="0" inputmode="numeric" value="${p.qty}">
+          <button class="btn-remove" type="button" aria-label="경품 삭제">×</button>
+        </div>
+        <div class="prize-row-bottom">
+          <div class="photo-upload-wrap">
+            ${p.img ? `
+              <div class="photo-thumb-wrap">
+                <img class="photo-thumb" src="${p.img}" alt="경품 사진">
+                <button class="photo-clear" type="button" aria-label="사진 삭제">×</button>
+              </div>
+            ` : `
+              <label class="photo-btn">
+                ＋ 사진
+                <input type="file" accept="image/*" class="hidden photo-file">
+              </label>
+            `}
+          </div>
+          <input class="input prize-desc-input desc-input" type="text" placeholder="경품 설명 (선택 사항)" value="${escapeAttr(p.desc || '')}">
+        </div>
+      `;
+
+      item.querySelector('.rank-input').addEventListener('input', (e) => {
+        draftPrizes[idx].rank = e.target.value;
+      });
+      item.querySelector('.name-input').addEventListener('input', (e) => {
+        draftPrizes[idx].name = e.target.value;
+      });
+      item.querySelector('.qty-input').addEventListener('input', (e) => {
+        draftPrizes[idx].qty = Math.max(0, parseInt(e.target.value, 10) || 0);
+        updateSetupSummary();
+      });
+      item.querySelector('.desc-input').addEventListener('input', (e) => {
+        draftPrizes[idx].desc = e.target.value;
+      });
+      item.querySelector('.btn-remove').addEventListener('click', () => {
+        draftPrizes.splice(idx, 1);
+        renderPrizeEditors();
+        updateSetupSummary();
+      });
+
+      const fileInput = item.querySelector('.photo-file');
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          resizeImage(file, 480, (dataUrl) => {
+            draftPrizes[idx].img = dataUrl;
+            renderPrizeEditors();
+          });
+        });
+      }
+
+      const clearBtn = item.querySelector('.photo-clear');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          draftPrizes[idx].img = '';
+          renderPrizeEditors();
+        });
+      }
+
+      prizeListEl.appendChild(item);
+    });
+  }
+
+  function resizeImage(file, maxSize, cb) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSize || h > maxSize) {
+          if (w > h) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  setupTitleInput.addEventListener('input', (e) => {
+    draftTitle = e.target.value;
+  });
+  setupColsInput.addEventListener('input', (e) => {
+    draftCols = Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 1));
+    updateSetupSummary();
+  });
+  setupRowsInput.addEventListener('input', (e) => {
+    draftRows = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1));
+    updateSetupSummary();
+  });
+
+  document.getElementById('addPrizeBtn').addEventListener('click', () => {
+    const nextLetter = String.fromCharCode(65 + (draftPrizes.length % 26));
+    draftPrizes.push({
+      id: 'p' + Date.now(),
+      rank: `${nextLetter}상`,
+      name: '',
+      qty: 1,
+      desc: '',
+      img: ''
+    });
+    renderPrizeEditors();
+    updateSetupSummary();
+  });
+
+  document.getElementById('openSetupBtn').addEventListener('click', () => {
+    draftTitle = title;
+    draftCols = cols;
+    draftRows = rows;
+    draftPrizes = prizes.map(p => ({ ...p }));
+    mode = 'setup';
+    localStorage.setItem(KEYS.mode, 'setup');
+    renderView();
+  });
+
+  document.getElementById('backToBoardBtn').addEventListener('click', () => {
+    mode = 'board';
+    localStorage.setItem(KEYS.mode, 'board');
+    renderView();
+  });
+
+  startBoardBtn.addEventListener('click', () => {
+    confirmModal.classList.remove('hidden');
+  });
+
+  confirmCancelBtn.addEventListener('click', () => {
+    confirmModal.classList.add('hidden');
+  });
+
+  confirmOkBtn.addEventListener('click', () => {
+    confirmModal.classList.add('hidden');
+    // Clear old drawn keys
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(KEYS.drawnPrefix)) localStorage.removeItem(k);
+    }
+
+    title = (draftTitle || '').trim() || '나만의 쿠지 뽑기판';
+    cols = draftCols;
+    rows = draftRows;
+    prizes = draftPrizes.map(p => ({ ...p }));
+    deck = buildDeck(prizes);
+    mode = 'board';
+
+    localStorage.setItem(KEYS.title, title);
+    localStorage.setItem(KEYS.cols, String(cols));
+    localStorage.setItem(KEYS.rows, String(rows));
+    localStorage.setItem(KEYS.prizes, JSON.stringify(prizes));
+    localStorage.setItem(KEYS.deck, JSON.stringify(deck));
+    localStorage.setItem(KEYS.mode, 'board');
+
+    renderView();
+  });
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str);
+  }
+
+  renderView();
+})();
+</script>
+</body>
+</html>
