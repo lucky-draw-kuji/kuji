@@ -275,39 +275,24 @@ button:active {
   padding: 4px 6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  justify-content: center;
   position: relative;
 }
 
-.ticket-left-col {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  height: 100%;
-  min-width: 0;
-}
-
 .ticket-no {
+  position: absolute;
+  top: 4px;
+  left: 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   font-weight: 700;
-  opacity: 0.78;
-}
-
-.ticket-kuji-sub {
-  font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
-  color: var(--badge-bg);
-  line-height: 1;
+  opacity: 0.72;
 }
 
 .ticket-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: var(--badge-bg);
   border: 1.5px solid #FFF8EC;
   display: flex;
@@ -315,12 +300,11 @@ button:active {
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
-}
-
-.ticket-emblem {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFF8EC;
+  line-height: 1;
 }
 
 /* Opened Ticket on Board */
@@ -736,22 +720,19 @@ button:active {
 }
 
 .cover-badge {
-  width: 82px;
-  height: 82px;
-  border-radius: 20px;
+  width: 86px;
+  height: 86px;
+  border-radius: 22px;
   background: var(--badge-bg);
   border: 2.5px solid #FFF8EC;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-}
-
-.cover-title {
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: 1.35rem;
-  letter-spacing: 0.14em;
-  color: var(--badge-bg);
+  font-size: 3.1rem;
+  font-weight: 800;
+  color: #FFF8EC;
   line-height: 1;
 }
 
@@ -908,29 +889,7 @@ button:active {
               <span class="cover-no" id="coverNo">No. 001</span>
             </div>
             <div class="cover-center">
-              <div class="cover-badge">
-                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <!-- Floppy wavy ears -->
-                  <path d="M19 22C13 24 10 31 11 39C12 44 15 47 18 45C20 43 21 36 21 29Z" fill="#D4A36A" stroke="#2C1F14" stroke-width="2.4" stroke-linejoin="round"/>
-                  <path d="M45 22C51 24 54 31 53 39C52 44 49 47 46 45C44 43 43 36 43 29Z" fill="#D4A36A" stroke="#2C1F14" stroke-width="2.4" stroke-linejoin="round"/>
-                  <!-- Head -->
-                  <ellipse cx="32" cy="30" rx="14" ry="13.5" fill="#E9C79B" stroke="#2C1F14" stroke-width="2.4"/>
-                  <!-- Eyes -->
-                  <circle cx="26.5" cy="27.5" r="2.3" fill="#2C1F14"/>
-                  <circle cx="37.5" cy="27.5" r="2.3" fill="#2C1F14"/>
-                  <circle cx="25.8" cy="26.7" r="0.8" fill="#FFFFFF"/>
-                  <circle cx="36.8" cy="26.7" r="0.8" fill="#FFFFFF"/>
-                  <!-- Muzzle & Nose -->
-                  <ellipse cx="32" cy="35" rx="6.5" ry="5" fill="#F6E2C4"/>
-                  <ellipse cx="32" cy="33" rx="3.2" ry="2.2" fill="#2C1F14"/>
-                  <!-- Smile & cute tongue -->
-                  <path d="M29.2 36.2Q32 38.8 34.8 36.2" stroke="#2C1F14" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M30.2 37.6C30.2 40.5 33.8 40.5 33.8 37.6Z" fill="#E87A7A" stroke="#2C1F14" stroke-width="1.5"/>
-                  <!-- Chest / paws hint -->
-                  <path d="M23 43C23 48 25 53 26.5 53H37.5C39 53 41 48 41 43" fill="#E9C79B" stroke="#2C1F14" stroke-width="2.3" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <span class="cover-title">KUJI</span>
+              <div class="cover-badge">K</div>
             </div>
             <div class="cover-hint">왼쪽에서 오른쪽으로 밀어서 뜯기</div>
           </div>
@@ -1165,21 +1124,8 @@ button:active {
         btn.innerHTML = `
           <span class="ticket-tab">→</span>
           <span class="ticket-body">
-            <span class="ticket-left-col">
-              <span class="ticket-no">No.${numStr}</span>
-              <span class="ticket-kuji-sub">KUJI</span>
-            </span>
-            <span class="ticket-badge">
-              <svg class="ticket-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <path d="M19 22C13 24 10 31 11 39C12 44 15 47 18 45C20 43 21 36 21 29Z" fill="#D4A36A" stroke="#2C1F14" stroke-width="2.8" stroke-linejoin="round"/>
-                <path d="M45 22C51 24 54 31 53 39C52 44 49 47 46 45C44 43 43 36 43 29Z" fill="#D4A36A" stroke="#2C1F14" stroke-width="2.8" stroke-linejoin="round"/>
-                <ellipse cx="32" cy="31" rx="14" ry="13.5" fill="#E9C79B" stroke="#2C1F14" stroke-width="2.8"/>
-                <circle cx="26.5" cy="28.5" r="2.5" fill="#2C1F14"/>
-                <circle cx="37.5" cy="28.5" r="2.5" fill="#2C1F14"/>
-                <ellipse cx="32" cy="34" rx="3.4" ry="2.3" fill="#2C1F14"/>
-                <path d="M29.2 37.2Q32 40 34.8 37.2" stroke="#2C1F14" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="ticket-no">No.${numStr}</span>
+            <span class="ticket-badge">K</span>
           </span>
         `;
       } else {
