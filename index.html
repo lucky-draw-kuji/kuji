@@ -283,10 +283,16 @@ button:active {
 }
 
 .ticket-perf {
-  width: 4px;
+  width: 2px;
+  margin: 4px 2px 4px 4px;
   align-self: stretch;
-  border-right: 1.5px dashed #FFFFFF;
+  background: repeating-linear-gradient(
+    to bottom,
+    #FFFFFF 0 3px,
+    transparent 3px 6px
+  );
   flex-shrink: 0;
+  z-index: 2;
 }
 
 .ticket-body {
@@ -717,9 +723,14 @@ button:active {
 }
 
 .cover-perf {
-  width: 14px;
+  width: 2.5px;
+  margin: 10px 4px 10px 10px;
   align-self: stretch;
-  border-right: 2px dashed #FFFFFF;
+  background: repeating-linear-gradient(
+    to bottom,
+    #FFFFFF 0 6px,
+    transparent 6px 11px
+  );
   flex-shrink: 0;
   z-index: 2;
 }
