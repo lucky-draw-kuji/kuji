@@ -267,8 +267,8 @@ button:active {
 }
 
 .ticket-tab {
-  width: 15px;
-  height: 28px;
+  width: 12px;
+  height: 22px;
   align-self: center;
   flex-shrink: 0;
   background: #FFF9EE;
@@ -276,14 +276,14 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 800;
   color: var(--badge-bg);
   z-index: 1;
 }
 
 .ticket-perf {
-  width: 6px;
+  width: 4px;
   align-self: stretch;
   border-right: 1.5px dashed rgba(44, 31, 20, 0.3);
   flex-shrink: 0;
@@ -292,23 +292,22 @@ button:active {
 .ticket-body {
   flex: 1;
   min-width: 0;
-  padding: 4px 6px;
+  padding: 10px 8px 4px 4px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   position: relative;
 }
 
 .ticket-no {
   position: absolute;
   top: 4px;
-  left: 6px;
+  left: 5px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.48rem;
   font-weight: 700;
   opacity: 0.72;
+  line-height: 1;
 }
 
 .ticket-center-row {
@@ -331,13 +330,12 @@ button:active {
   border-radius: 999px;
   background: var(--badge-bg);
   border: 1.5px solid #FFF8EC;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: 0.92rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+  font-size: 0.85rem;
   font-weight: 800;
   color: #FFF8EC;
   line-height: 1;
