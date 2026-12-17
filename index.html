@@ -22,11 +22,11 @@
   --ink: #F5F7FB;
   --ink-muted: #9BA7C0;
   --border: #2D3954;
-  --ticket-a: #FF9F2E;
-  --ticket-b: #F26B21;
-  --ticket-ink: #1E1915;
-  --accent: #FF7A2F;
-  --accent-dark: #E05E14;
+  --ticket-a: #E8B974;
+  --ticket-b: #C47F3B;
+  --ticket-ink: #352010;
+  --accent: #D68A42;
+  --accent-dark: #B56E2A;
   --ok: #38C985;
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
@@ -305,9 +305,9 @@ button:active {
 }
 
 .ticket-emblem {
-  width: 18px;
-  height: 18px;
-  color: #1A2236;
+  width: 28px;
+  height: 28px;
+  color: #4A2C14;
   flex-shrink: 0;
 }
 
@@ -727,8 +727,8 @@ button:active {
 
 .cover-title {
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: 1.65rem;
-  color: #1A2236;
+  font-size: 1.55rem;
+  color: #352010;
 }
 
 .cover-hint {
@@ -885,10 +885,14 @@ button:active {
               <span class="cover-tag">KUJI</span>
             </div>
             <div class="cover-center">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color:#1A2236">
-                <path d="M12 2l2.6 5.6L20.5 10l-5.9 2.4L12 18l-2.6-5.6L3.5 10l5.9-2.4L12 2z"></path>
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <ellipse cx="32" cy="34" rx="22" ry="24" fill="#7D4922" stroke="#352010" stroke-width="2.6"/>
+                <path d="M32 10C26 10 22 14 22 18" stroke="#A66A38" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M32 10V58" stroke="#352010" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M22 23C18 27 17 34 20 40M24 30C20 34 20 41 24 46M42 23C46 27 47 34 44 40M40 30C44 34 44 41 40 46" stroke="#4D2B12" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="24" cy="22" rx="4" ry="2.2" transform="rotate(-25 24 22)" fill="#B67A45" opacity="0.65"/>
               </svg>
-              <span class="cover-title">LUCKY DRAW</span>
+              <span class="cover-title">WALNUT KUJI</span>
             </div>
             <div class="cover-hint">왼쪽에서 오른쪽으로 밀어서 뜯기</div>
           </div>
@@ -1128,8 +1132,11 @@ button:active {
               <span class="ticket-mini-kuji">KUJI</span>
             </span>
             <span class="ticket-center-mark">
-              <svg class="ticket-emblem" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2l2.6 5.6L20.5 10l-5.9 2.4L12 18l-2.6-5.6L3.5 10l5.9-2.4L12 2z"></path>
+              <svg class="ticket-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <ellipse cx="32" cy="34" rx="22" ry="24" fill="#7D4922" stroke="#352010" stroke-width="3.2"/>
+                <path d="M32 10V58" stroke="#352010" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M22 24C18 28 18 35 21 41M42 24C46 28 46 35 43 41" stroke="#4D2B12" stroke-width="2.8" stroke-linecap="round"/>
+                <ellipse cx="24" cy="22" rx="4" ry="2.2" transform="rotate(-25 24 22)" fill="#B67A45" opacity="0.65"/>
               </svg>
             </span>
           </span>
